@@ -2,6 +2,8 @@
 #include <stdbool.h>
 #include <stddef.h>
 #include <stdint.h>
+#include <stdio.h>
+#include <string.h>
 #include <sys/mman.h>
 
 #define ALIGNMENT ((size_t)16)
@@ -215,4 +217,17 @@ void myFree(void *ptr) {
         }
         munmap(cHeap, cHeap->mappingSize);
     }
+}
+
+void *myCalloc(size_t count, size_t size) {
+    if (size == 0 || count <= 0)
+        return NULL;
+    if (count > SIZE_MAX / size)
+        return NULL;
+    size = (size * count);
+    void *ptr = myAlloc(size);
+    if (!ptr)
+        return NULL;
+    memset(ptr, 0, size);
+    return ptr;
 }
