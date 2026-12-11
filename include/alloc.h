@@ -6,4 +6,4 @@
 void *myAlloc(size_t size);
 void myFree(void *ptr);
 
-#endif // !ALLOC_H
+#endif
